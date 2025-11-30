@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer - DSA Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔄 Sorting Algorithm Visualizer</h1>
+            <p class="subtitle">A DSA Project - Visualize & Compare Sorting Algorithms</p>
+        </header>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <div class="control-section">
+                    <h3>📊 Algorithm</h3>
+                    <select id="algorithmSelect">
+                        <option value="Bubble Sort">Bubble Sort</option>
+                        <option value="Selection Sort">Selection Sort</option>
+                        <option value="Insertion Sort">Insertion Sort</option>
+                        <option value="Quick Sort">Quick Sort</option>
+                        <option value="Merge Sort">Merge Sort</option>
+                        <option value="Heap Sort">Heap Sort</option>
+                        <option value="Shell Sort">Shell Sort</option>
+                        <option value="Radix Sort">Radix Sort</option>
+                        <option value="Counting Sort">Counting Sort</option>
+                        <option value="Cocktail Shaker Sort">Cocktail Shaker Sort</option>
+                    </select>
+                </div>
+
+                <div class="control-section">
+                    <h3>📏 Array Size: <span id="sizeValue">50</span></h3>
+                    <input type="range" id="arraySize" min="10" max="200" value="50">
+                </div>
+
+                <div class="control-section">
+                    <h3>⚡ Speed: <span id="speedValue">50</span>ms</h3>
+                    <input type="range" id="speed" min="1" max="500" value="50">
+                </div>
+
+                <div class="control-section">
+                    <h3>📋 Array Type</h3>
+                    <select id="arrayType">
+                        <option value="random">Random</option>
+                        <option value="nearly_sorted">Nearly Sorted</option>
+                        <option value="reversed">Reversed</option>
+                        <option value="sorted">Already Sorted</option>
+                        <option value="few_unique">Few Unique Values</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateArray" class="btn btn-primary">🎲 Generate Array</button>
+                    <button id="startSorting" class="btn btn-success">▶️ Start Sorting</button>
+                    <button id="pauseSorting" class="btn btn-warning" disabled>⏸️ Pause</button>
+                    <button id="resetArray" class="btn btn-danger">🔄 Reset</button>
+                </div>
+
+                <div class="control-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableSound">
+                        🔊 Enable Sound
+                    </label>
+                </div>
+            </div>
+
+            <!-- Visualization Area -->
+            <div class="visualization-area">
+                <canvas id="sortingCanvas"></canvas>
+                <div class="step-indicator">
+                    <span id="currentStep">Step: 0</span>
+                    <span id="currentAction">Action: -</span>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="stats-panel">
+                <h3>📈 Statistics</h3>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Algorithm</div>
+                    <div class="stat-value" id="statAlgorithm">Bubble Sort</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Comparisons</div>
+                    <div class="stat-value" id="statComparisons">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Swaps</div>
+                    <div class="stat-value" id="statSwaps">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Array Accesses</div>
+                    <div class="stat-value" id="statAccesses">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Time</div>
+                    <div class="stat-value" id="statTime">0.00 ms</div>
+                </div>
+
+                <div class="complexity-section">
+                    <h4>⏱️ Time Complexity</h4>
+                    <div class="complexity-row">
+                        <span>Best:</span>
+                        <span id="complexityBest">O(n)</span>
+                    </div>
+                    <div class="complexity-row">
+                        <span>Average:</span>
+                        <span id="complexityAvg">O(n²)</span>
+                    </div>
+                    <div class="complexity-row">
+                        <span>Worst:</span>
+                        <span id="complexityWorst">O(n²)</span>
+                    </div>
+                </div>
+
+                <div class="complexity-section">
+                    <h4>💾 Space Complexity</h4>
+                    <div class="complexity-row">
+                        <span id="complexitySpace">O(1)</span>
+                    </div>
+                </div>
+
+                <div class="description-section">
+                    <h4>📖 Description</h4>
+                    <p id="algorithmDescription">Repeatedly swaps adjacent elements if they are in wrong order.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #4D99FF;"></div>
+                <span>Unsorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #FFFF00;"></div>
+                <span>Comparing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #FF4444;"></div>
+                <span>Swapping</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #8000FF;"></div>
+                <span>Pivot</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #00BFFF;"></div>
+                <span>Merging</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #00FF00;"></div>
+                <span>Sorted</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DSA Sorting Visualizer Project | Built with C++ & JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Audio context for sound effects -->
+    <script src="app.js"></script>
+</body>
+</html>
